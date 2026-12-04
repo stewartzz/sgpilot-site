@@ -7,7 +7,7 @@
     a("inativado", "Inativações", 20, 30, 3),
     a("ocorrenciaSgpilot", "Ocorrências preenchidas", 15, 60, 5),
     a("osAberta", "OS abertas", 8, 30, 4),
-    a("calculoZenix", "Cálculos Zenix", 3, 180, 5),
+    a("calculoZenix", "Cálculos de plano e vencimento", 3, 180, 5),
     a("ponConsultada", "PONs consultadas", 3, 120, 5),
     a("msgsRapidas", "Mensagens rápidas", 80, 15, 3),
     a("linkPix", "Links Pix para o chat", 10, 18, 4),
