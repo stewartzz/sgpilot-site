@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SGPilot · 1h30 a mais por dia no atendimento do provedor</title>
+  <meta name="description" content="Extensão do Chrome para atendentes de provedor de internet. Faz no SGP e no chat os cliques repetidos que você já faz à mão: cerca de 1h30 economizada por dia.">
+  <meta property="og:title" content="SGPilot · 1h30 a mais por dia no atendimento">
+  <meta property="og:description" content="Ocorrência, OS, Pix, PON e mensagens prontas no SGP e no chat, com o seu próprio login.">
+  <meta property="og:image" content="https://stewartzz.github.io/sgpilot-site/img/apresentacao.jpg">
+  <meta property="og:url" content="https://stewartzz.github.io/sgpilot-site/">
+  <link rel="canonical" href="https://stewartzz.github.io/sgpilot-site/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0d1b30">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <script>
+    // Tema escolhido no botão lua/sol, aplicado antes da pintura (sem piscar).
+    try { const t = localStorage.getItem("sgpilot-site-tema"); if (t === "dark" || t === "light") document.documentElement.dataset.tema = t; } catch (_) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="calculadora.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo-barra">
+    <div class="caixa barra">
+      <a class="marca" href="#topo" aria-label="SGPilot, início">
+        <img src="img/icone.png" alt="" width="32" height="32"> SGPilot
+      </a>
+      <nav class="menu" aria-label="Seções">
+        <a href="#funcoes">Funções</a>
+        <a href="#calculadora">Calculadora</a>
+        <a href="#preco">Preço</a>
+        <a href="#provedores">Provedores</a>
+      </nav>
+      <button class="tema" type="button" id="btnTema" aria-label="Trocar tema claro e escuro" title="Tema claro / escuro">
+        <svg class="ic-lua" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="ic-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn btn-pri btn-peq" data-link="loja" href="https://chromewebstore.google.com/detail/sgpilot/lldfhfpfhahhhapgghdpnkphoiaojajj?hl=pt-BR" target="_blank" rel="noopener">Instalar</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. Topo -->
+    <section class="heroi" id="topo">
+      <div class="caixa dupla">
+        <div>
+          <p class="sobre">Para atendentes de provedor de internet</p>
+          <h1>Seu atendimento com <em>1h30 a mais</em> por dia</h1>
+          <p class="lead">O SGPilot é uma extensão do Chrome que faz, no SGP e no chat, os cliques repetidos que você já
+            faz à mão: ocorrência, OS, Pix, consulta da PON, saudação e mensagens prontas. Tudo com o seu próprio login.</p>
+          <div class="acoes">
+            <a class="btn btn-pri" data-link="loja" href="https://chromewebstore.google.com/detail/sgpilot/lldfhfpfhahhhapgghdpnkphoiaojajj?hl=pt-BR" target="_blank" rel="noopener">Instalar no Chrome</a>
+            <a class="btn btn-sec" href="#calculadora">Calcular minha economia</a>
+          </div>
+          <p class="funciona">Funciona no <strong>SGP Zenix</strong> e <strong>CKNet</strong> e no chat <strong>Papervines</strong>.</p>
+        </div>
+        <figure class="tela">
+          <video controls preload="none" playsinline poster="img/apresentacao.jpg" width="1280" height="720" aria-label="Vídeo de apresentação do SGPilot, com dados fictícios">
+            <source src="img/apresentacao.webm" type="video/webm">
+          </video>
+          <figcaption>Apresentação em vídeo, com dados fictícios.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. A dor -->
+    <section class="secao" id="dor" aria-labelledby="t-dor">
+      <div class="caixa">
+        <h2 id="t-dor">Onde o seu dia <em>vai embora</em></h2>
+        <p class="sub">São tarefas de segundos, repetidas dezenas de vezes por turno. Somadas, viram mais de uma hora
+          de cliques e cópias que não resolvem o problema de ninguém.</p>
+        <div class="grade cartoes-dor">
+          <article class="cartao dor">
+            <h3>Preencher uma ocorrência</h3>
+            <p class="antes-depois"><span class="antes">1 min</span><span class="seta" aria-hidden="true">→</span><span class="depois">5 s</span></p>
+            <p>Tipo, origem, conteúdo e motivo da OS preenchidos por um botão. Quem clica em Cadastrar é você.</p>
+          </article>
+          <article class="cartao dor">
+            <h3>Calcular a troca de plano</h3>
+            <p class="antes-depois"><span class="antes">3 min</span><span class="seta" aria-hidden="true">→</span><span class="depois">5 s</span></p>
+            <p>Proporcional de plano, vencimento ou desconto calculado, com a ficha e a mensagem do cliente prontas.</p>
+          </article>
+          <article class="cartao dor">
+            <h3>Consultar a PON</h3>
+            <p class="antes-depois"><span class="antes">2 min</span><span class="seta" aria-hidden="true">→</span><span class="depois">5 s</span></p>
+            <p>Os clientes offline da mesma PON numa lista só. Falha massiva aparece em um clique.</p>
+          </article>
+          <article class="cartao dor">
+            <h3>Saudar quem entrou na fila</h3>
+            <p class="antes-depois"><span class="antes">20 s</span><span class="seta" aria-hidden="true">→</span><span class="depois">3 s</span></p>
+            <p>O ▶ Puxar assume os Novos e manda a sua saudação, um cliente por vez, no ritmo seguro.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. O que faz -->
+    <section class="secao alt" id="funcoes" aria-labelledby="t-funcoes">
+      <div class="caixa">
+        <h2 id="t-funcoes">O que o SGPilot <em>faz por você</em></h2>
+        <p class="sub">Ele repete, no seu navegador, os passos que você já faz. Não usa outro acesso: só o que o seu
+          usuário já pode fazer no SGP e no chat.</p>
+
+        <div class="bloco">
+          <div class="bloco-texto">
+            <h3><span class="etiqueta">No SGP</span>Ficha preenchida, conta feita</h3>
+            <ul class="lista">
+              <li><strong>Binds de ocorrência:</strong> botões que preenchem a ficha, com número do cliente, mês e campos dinâmicos.</li>
+              <li><strong>Calculadora Zenix:</strong> alterar vencimento, plano e desconto com o proporcional calculado.</li>
+              <li><strong>Consultar PON:</strong> quem mais está offline na mesma PON.</li>
+              <li><strong>Pix e boleto para o chat</strong> e ativar a conexão de cliente suspenso.</li>
+              <li><strong>Checklist da OS:</strong> avisa quando a ocorrência pediu OS e ela ainda não foi aberta.</li>
+            </ul>
+          </div>
+          <div class="bloco-texto">
+            <h3><span class="etiqueta">No chat</span>A fila andando sozinha</h3>
+            <ul class="lista">
+              <li><strong>▶ Puxar e ☾ Inativar:</strong> saudação para os Novos e encerramento de quem não respondeu, pulando os fixados.</li>
+              <li><strong>Mensagens rápidas:</strong> botões seus, com o nome do cliente, Sr./Sra. e bom dia ou boa tarde pelo horário.</li>
+              <li><strong>Transcrição de áudio:</strong> o texto do áudio do cliente, no clique.</li>
+              <li><strong>Fixar cliente,</strong> zoom nas fotos e o <strong>mapa de cobertura</strong> pelo CEP.</li>
+              <li><strong>Placar do turno:</strong> atendimentos, TMA e o tempo economizado no dia e na semana.</li>
+            </ul>
+          </div>
+          <figure class="tela bloco-img">
+            <img src="img/faixa.jpg" alt="Tela do chat com os botões Puxar, Inativar e Transferir acima da lista de clientes (dados fictícios)" width="1280" height="720" loading="lazy">
+          </figure>
+        </div>
+
+        <div class="bloco premium">
+          <figure class="tela bloco-img">
+            <img src="img/mini_fin.jpg" alt="Mini SGP aberto ao lado da conversa, na aba Financeiro, com faturas e botões Pix para o chat (dados fictícios)" width="1280" height="720" loading="lazy">
+          </figure>
+          <div class="bloco-texto">
+            <h3><span class="etiqueta lima">Mini SGP · premium</span>O SGP do cliente dentro da conversa</h3>
+            <p>Um botão no topo da conversa abre o SGP daquele cliente ao lado do chat, sem trocar de aba.</p>
+            <ul class="lista">
+              <li><strong>Contrato e internet:</strong> status online, reset rápido, reset da ONU e a PON.</li>
+              <li><strong>Financeiro:</strong> Pix de uma ou várias faturas para o chat, boleto, recibo e promessa de pagamento.</li>
+              <li><strong>Ocorrências e OS:</strong> abrir, editar, anexar a foto do chat, técnico e agenda.</li>
+              <li><strong>Serviço de TV</strong> e <strong>alterar endereço</strong> pelo passo a passo da própria tela.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="centro"><a class="btn btn-sec" href="https://claude.ai/artifact/YPBAQULUhEnoUw1UgnQ2Gm" target="_blank" rel="noopener">Ver o Guia completo, com vídeos</a></p>
+      </div>
+    </section>
+
+    <!-- 4. Calculadora -->
+    <section class="secao" id="calculadora" aria-labelledby="t-calc">
+      <div class="caixa">
+        <h2 id="t-calc">Quanto tempo <em>você</em> ganha?</h2>
+        <p class="sub">Os números abaixo são um dia típico de atendimento. Ajuste para o seu.</p>
+        <form class="calc" id="calc" onsubmit="return false">
+          <div class="calc-acoes" id="calcAcoes">
+            <p class="sem-js">Com o dia típico (40 saudações, 20 inativações, 15 ocorrências, 80 mensagens rápidas e
+              outras ações), a economia é de <strong>1h29 por dia</strong>, ou <strong>32,6 h por mês</strong>.
+              Ative o JavaScript para ajustar.</p>
+          </div>
+          <aside class="calc-res" aria-labelledby="t-res">
+            <h3 id="t-res">Sua economia</h3>
+            <p class="res-grande"><output id="resDia" aria-live="polite">1h29</output><span> por dia</span></p>
+            <p class="res-linha"><output id="resMes">32,6 h</output> por mês <span class="nota">(22 dias)</span></p>
+            <p class="res-linha" id="linhaReais" hidden><output id="resReais"></output> por mês</p>
+            <div class="campos">
+              <label>Atendentes
+                <input type="number" id="atendentes" min="1" max="500" value="1" inputmode="numeric">
+              </label>
+              <label>Custo da hora (R$)
+                <input type="number" id="valorHora" min="0" step="0.01" placeholder="opcional" inputmode="decimal">
+              </label>
+            </div>
+            <button type="button" class="btn btn-sec btn-peq" id="calcPadrao">Voltar ao padrão</button>
+            <p class="nota">Estimativa com a mesma tabela de tempos do placar do SGPilot. O seu número real aparece
+              no placar depois de alguns dias de uso.</p>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. Segurança -->
+    <section class="secao alt" id="seguranca" aria-labelledby="t-seg">
+      <div class="caixa">
+        <h2 id="t-seg">Seguro <em>por desenho</em></h2>
+        <div class="grade">
+          <article class="cartao">
+            <h3>O seu login, nenhuma senha</h3>
+            <p>Roda dentro do seu navegador, com o acesso que você já tem no SGP e no chat. Não guarda senhas.</p>
+          </article>
+          <article class="cartao">
+            <h3>Sem banco de clientes</h3>
+            <p>A extensão não copia nem exporta a base. O que ela lê do atendimento fica no seu computador e some em até 24 horas.</p>
+          </article>
+          <article class="cartao">
+            <h3>Você confirma</h3>
+            <p>O SGPilot preenche; quem clica em Cadastrar é sempre o atendente. Mudanças no contrato são conferidas relendo a tela.</p>
+          </article>
+          <article class="cartao">
+            <h3>Um único ponto de saída</h3>
+            <p>A transcrição de áudio é o único recurso que manda conteúdo do cliente para fora (o áudio, para a IA). A gestão pode desligar para todos.</p>
+          </article>
+        </div>
+        <p class="sub pequeno">Para os servidores do SGPilot vão só a chave de licença, o código aleatório do navegador e
+          contagens do placar (ex.: "40 OS no dia"). O pagamento é Pix pelo Mercado Pago: a extensão não vê dados bancários.</p>
+      </div>
+    </section>
+
+    <!-- 6. Preço -->
+    <section class="secao" id="preco" aria-labelledby="t-preco">
+      <div class="caixa">
+        <h2 id="t-preco">Menos de <em>R$ 0,50 por dia</em></h2>
+        <p class="sub">Pix mensal, sem fidelidade e sem cobrança automática. Uma chave por navegador.</p>
+        <div class="planos">
+          <article class="plano">
+            <h3>SGPilot</h3>
+            <p class="valor"><span class="rs">R$</span>14<span class="cent">,90</span><span class="per">/30 dias</span></p>
+            <ul class="lista check">
+              <li>Tudo no SGP: binds, Calculadora Zenix, PON, Pix</li>
+              <li>Tudo no chat: Puxar, Inativar, mensagens, transcrição</li>
+              <li>Placar do turno e mapa de cobertura</li>
+            </ul>
+            <a class="btn btn-sec largo" data-link="loja" href="https://chromewebstore.google.com/detail/sgpilot/lldfhfpfhahhhapgghdpnkphoiaojajj?hl=pt-BR" target="_blank" rel="noopener">Instalar e assinar</a>
+          </article>
+          <article class="plano destaque">
+            <p class="selo">Mais completo</p>
+            <h3>SGPilot + Mini SGP</h3>
+            <p class="valor"><span class="rs">R$</span>21<span class="cent">,90</span><span class="per">/30 dias</span></p>
+            <ul class="lista check">
+              <li>Tudo do SGPilot</li>
+              <li>O SGP do cliente dentro da conversa</li>
+              <li>Financeiro, OS, reset da ONU, Serviço de TV e endereço sem trocar de aba</li>
+            </ul>
+            <a class="btn btn-pri largo" data-link="loja" href="https://chromewebstore.google.com/detail/sgpilot/lldfhfpfhahhhapgghdpnkphoiaojajj?hl=pt-BR" target="_blank" rel="noopener">Instalar e assinar</a>
+          </article>
+        </div>
+        <p class="sub pequeno centro">Depois de instalar, o botão <strong>Assinar</strong> da extensão gera o Pix. A chave
+          é liberada sozinha quando o pagamento cai. Renovar antes do vencimento soma mais 30 dias ao prazo atual.</p>
+      </div>
+    </section>
+
+    <!-- 7. Provedores -->
+    <section class="secao noite" id="provedores" aria-labelledby="t-prov">
+      <div class="caixa dupla">
+        <div>
+          <p class="sobre">Para o provedor</p>
+          <h2 id="t-prov">A equipe inteira <em>mais rápida</em>, e você vendo</h2>
+          <p>Com as chaves da equipe, o gestor acompanha num painel próprio quanto tempo o SGPilot devolveu ao time.</p>
+          <a class="btn btn-lima" data-link="contato" href="mailto:vitorstewartglennon12@outlook.com?subject=SGPilot%20para%20a%20equipe">Falar sobre a equipe</a>
+        </div>
+        <ul class="lista check claro">
+          <li><strong>Economia da equipe</strong> em horas e em reais, comparada com o período anterior.</li>
+          <li><strong>Ranking e cartão de cada atendente</strong>, com quem está online agora.</li>
+          <li><strong>Tabela de tempos editável</strong>, para a conta bater com a realidade do seu atendimento.</li>
+          <li><strong>Chaves de equipe com renovação automática</strong>: ninguém para por falta de Pix.</li>
+          <li><strong>Revogar uma chave na hora</strong>, se alguém sair da equipe.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. Como começar -->
+    <section class="secao" id="comecar" aria-labelledby="t-comecar">
+      <div class="caixa">
+        <h2 id="t-comecar">Comece em <em>3 passos</em></h2>
+        <ol class="passos">
+          <li><h3>Instale no Chrome</h3><p>Pela Chrome Web Store, em um clique.</p></li>
+          <li><h3>Assine com Pix</h3><p>Clique em Assinar na extensão, pague o Pix e a chave libera sozinha.</p></li>
+          <li><h3>Abra o SGP e o chat</h3><p>Os botões aparecem nas telas que você já usa. O Guia mostra cada um.</p></li>
+        </ol>
+        <p class="centro"><a class="btn btn-pri" data-link="loja" href="https://chromewebstore.google.com/detail/sgpilot/lldfhfpfhahhhapgghdpnkphoiaojajj?hl=pt-BR" target="_blank" rel="noopener">Instalar no Chrome</a></p>
+      </div>
+    </section>
+
+    <!-- 9. Perguntas -->
+    <section class="secao alt" id="perguntas" aria-labelledby="t-perg">
+      <div class="caixa estreita">
+        <h2 id="t-perg">Perguntas</h2>
+        <details>
+          <summary>Em qual SGP funciona?</summary>
+          <p>No SGP Zenix e no SGP CKNet, e no chat Papervines.</p>
+        </details>
+        <details>
+          <summary>Preciso passar a minha senha?</summary>
+          <p>Não. A extensão usa o login que já está aberto no seu Chrome e não guarda senhas.</p>
+        </details>
+        <details>
+          <summary>Como cancelo?</summary>
+          <p>Basta não renovar. O pagamento é um Pix por vez, sem cobrança automática; a chave para no fim dos 30 dias.</p>
+        </details>
+        <details>
+          <summary>Troquei de computador. E agora?</summary>
+          <p>A chave fica presa a um navegador. Fale com o suporte para liberar no computador novo.</p>
+        </details>
+        <details>
+          <summary>Funciona no Edge ou no Firefox?</summary>
+          <p>É feita e testada para o Google Chrome.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="caixa barra">
+      <span class="marca"><img src="img/icone.png" alt="" width="24" height="24"> SGPilot <span class="versao">v7.14.1</span></span>
+      <nav aria-label="Rodapé">
+        <a href="https://claude.ai/artifact/YPBAQULUhEnoUw1UgnQ2Gm" target="_blank" rel="noopener">Guia</a>
+        <a href="#seguranca">Segurança e privacidade</a>
+        <a data-link="contato" href="mailto:vitorstewartglennon12@outlook.com?subject=SGPilot%20para%20a%20equipe">Falar sobre a equipe</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
