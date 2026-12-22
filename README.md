@@ -2,6 +2,6 @@
 
 Página de apresentação do SGPilot, extensão do Chrome para atendentes de provedor de internet.
 
-No ar: https://stewartzz.github.io/sgpilot-site/
+No ar: https://sgpilot.app/
 
 Página estática (HTML, CSS e JavaScript, sem build). As imagens e o vídeo usam dados fictícios.

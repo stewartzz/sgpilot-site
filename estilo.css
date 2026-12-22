@@ -209,6 +209,7 @@ details p { padding: 0 20px 4px; color: var(--t2); }
 
 @media (max-width: 520px) {
   body { font-size: 16px; }
+  .barra .btn-pri { display: none; } /* cabe numa linha; o Instalar está logo abaixo */
   .acoes .btn { width: 100%; }
   .campos { grid-template-columns: 1fr; }
   .contador { grid-row: 1; }
