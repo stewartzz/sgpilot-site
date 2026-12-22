@@ -3,9 +3,9 @@
 (function () {
   // Links num lugar só. O HTML já traz os mesmos endereços (funciona sem JS).
   const LINK_LOJA = "https://chromewebstore.google.com/detail/sgpilot/lldfhfpfhahhhapgghdpnkphoiaojajj?hl=pt-BR";
-  // E-mail do botão "Falar sobre a equipe". Trocar também nos 2 mailto: do index.html.
-  const EMAIL_CONTATO = "vitorstewartglennon12@outlook.com";
-  const LINK_CONTATO = "mailto:" + EMAIL_CONTATO + "?subject=" + encodeURIComponent("SGPilot para a equipe");
+  // WhatsApp dos botões de contato (55 + DDD + número). Trocar também nos 3 links do index.html.
+  const WHATSAPP = "5511982363966";
+  const LINK_CONTATO = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá! Quero saber mais sobre o SGPilot para a minha empresa.");
   const CHAVE_TEMA = "sgpilot-site-tema";
 
   const $ = (s) => document.querySelector(s);
