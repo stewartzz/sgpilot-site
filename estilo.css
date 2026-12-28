@@ -134,34 +134,57 @@ p { margin: 0 0 1em; }
 .lista.check li::before { content: "✓"; background: none; width: auto; height: auto; top: 0; color: var(--azul-tx); font-weight: 800; }
 .centro .btn, p.centro { margin-top: 40px; }
 
-/* Calculadora */
-.calc { display: grid; gap: 24px; align-items: start; }
-@media (min-width: 900px) { .calc { grid-template-columns: 1.4fr 1fr; } .calc-res { position: sticky; top: 88px; } }
-@media (max-width: 899px) { .calc-res { order: -1; } }
-.calc-acoes { display: grid; gap: 8px; }
-.linha-acao { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; background: var(--sup);
-  border: 1px solid var(--linha); border-radius: 12px; padding: 10px 12px 10px 16px; }
-.linha-acao label { font-weight: 500; }
-.linha-acao .ganho { grid-column: 1; font-size: .85rem; color: var(--t3); margin-top: -4px; }
-.contador { grid-row: 1 / span 2; grid-column: 2; display: flex; align-items: center; gap: 4px; }
-.contador button { width: 44px; height: 44px; border-radius: 9px; border: 1px solid var(--linha); background: var(--sup2); color: var(--t1);
-  font: 700 1.1rem var(--texto); cursor: pointer; }
-.contador button:hover { border-color: var(--t3); }
-.contador button:active { background: var(--linha); transform: scale(.96); }
-.contador input { width: 64px; height: 44px; text-align: center; font-variant-numeric: tabular-nums; }
-input[type="number"] { font: 600 1rem var(--texto); color: var(--t1); background: var(--sup); border: 1px solid var(--linha); border-radius: 9px; padding: 0 8px; }
-input[type="number"]:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
-.calc-res { background: var(--noite); color: var(--no-noite); border-radius: var(--raio); padding: 26px; }
-.calc-res h3 { color: var(--no-noite2); font: 700 .8rem var(--texto); letter-spacing: .08em; text-transform: uppercase; }
-.res-grande { font: 800 clamp(2.8rem, 7vw, 3.8rem)/1 var(--display); color: var(--azul-claro); margin: 6px 0 14px; }
-.res-grande span { font: 500 1.1rem var(--texto); color: var(--no-noite2); margin-left: 6px; }
-.res-linha { font-size: 1.15rem; margin: 0 0 6px; }
-.res-linha output { font-weight: 700; color: #fff; }
-.calc-res .nota { font-size: .85rem; color: var(--no-noite2); margin-top: 14px; }
-.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 16px; }
-.campos label { display: grid; gap: 6px; font-size: .85rem; color: var(--no-noite2); }
-.campos input { height: 44px; width: 100%; background: var(--noite2); border-color: #31508f; color: #fff; }
-.calc-res .btn-sec { background: transparent; color: var(--no-noite); border-color: #31508f; }
+/* Quiz de economia */
+.quiz-caixa { width: min(800px, 100% - 40px); }
+h2.centro { text-align: center; }
+.quiz-caixa .sub.centro { margin-top: 0; }
+.quiz-topo { display: flex; justify-content: space-between; align-items: center; min-height: 24px; margin-bottom: 12px; }
+.quiz-passo { margin: 0; color: var(--azul-tx); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+.quiz-pontos { display: flex; gap: 8px; }
+.quiz-pontos i { width: 9px; height: 9px; border-radius: 999px; background: var(--linha); transition: background-color .2s; }
+.quiz-pontos i.feito { background: var(--azul-forte); }
+.quiz-pontos i.atual { background: var(--azul-forte); box-shadow: 0 0 0 4px var(--link-suave); }
+.quiz-cartao { background: var(--sup); border: 1px solid var(--linha); border-radius: 20px; padding: clamp(20px, 4vw, 34px); box-shadow: var(--sombra);
+  min-height: 406px; display: flex; flex-direction: column; }
+.quiz-cartao h3 { display: flex; align-items: flex-start; gap: 12px; font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 800; margin: 0 0 6px; }
+.quiz-cartao h3:focus { outline: none; }
+.quiz-cartao h3 svg { flex: none; width: 1.15em; height: 1.15em; color: var(--azul-tx); }
+.quiz-ajuda { color: var(--t2); margin: 0 0 20px; }
+.quiz-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quiz-op { min-height: 60px; padding: 10px 18px; text-align: left; border-radius: 12px; border: 1px solid var(--linha); background: var(--sup2);
+  color: var(--t1); font: 600 1.05rem var(--texto); cursor: pointer; transition: border-color .15s, background-color .15s, transform .15s; }
+.quiz-op:hover { border-color: var(--azul-forte); }
+.quiz-op:active { transform: scale(.985); }
+.quiz-op[aria-pressed="true"] { border-color: var(--azul-forte); background: var(--link-suave); box-shadow: inset 0 0 0 1px var(--azul-forte); }
+.quiz-op.nao-sei { grid-column: 1 / -1; min-height: 48px; text-align: center; background: transparent; border-style: dashed; color: var(--t2); font-weight: 500; font-size: 1rem; }
+.quiz-pe { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-top: auto; padding-top: 16px; }
+.quiz-voltar { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--link); font: 600 1rem var(--texto); cursor: pointer; }
+.quiz-parcial { margin: 0 0 0 auto; color: var(--t2); }
+.quiz-parcial strong { color: var(--azul-tx); }
+.quiz-entra { animation: quizEntra .25s ease-out; }
+@keyframes quizEntra { from { opacity: 0; transform: translateX(16px); } }
+
+.quiz-cartao.quiz-fim { background: var(--noite); color: var(--no-noite); border-color: transparent; }
+.quiz-fim h3 { color: var(--no-noite2); font: 600 1.05rem var(--texto); letter-spacing: 0; }
+.quiz-total { font: 800 clamp(3.2rem, 11vw, 5rem)/1 var(--display); color: var(--azul-claro); margin: 0 0 18px; }
+.quiz-total span { font: 500 1.15rem var(--texto); color: var(--no-noite2); margin-left: 8px; }
+.quiz-fatos { list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.quiz-fatos li { background: var(--noite2); border-radius: 12px; padding: 12px 14px; font-size: .92rem; color: var(--no-noite2); line-height: 1.4; }
+.quiz-fatos strong { display: block; font: 800 1.35rem/1.25 var(--display); color: #fff; }
+.quiz-barras { display: grid; gap: 8px; margin: 0 0 24px; }
+.quiz-barras div { display: grid; grid-template-columns: 150px 1fr 70px; align-items: center; gap: 12px; font-size: .95rem; }
+.quiz-barras dt { color: var(--no-noite2); }
+.quiz-barras dd { margin: 0; }
+.quiz-barras dd.trilho { height: 8px; border-radius: 999px; background: var(--noite2); overflow: hidden; }
+.quiz-barras dd.trilho i { display: block; height: 100%; border-radius: 999px; background: var(--azul-claro); }
+.quiz-barras dd.tempo { text-align: right; color: #fff; font-weight: 600; }
+.quiz-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.quiz-fim .btn-sec { background: transparent; color: var(--no-noite); border-color: #4a6bb0; }
+.quiz-fim details { background: none; border: 0; margin: 14px 0 0; }
+.quiz-fim summary { padding: 10px 0; min-height: 44px; align-items: center; justify-content: flex-start; font-weight: 500; font-size: .95rem; color: var(--no-noite2); }
+.quiz-fim summary::after { color: var(--no-noite2); }
+.quiz-fim details p { padding: 0; font-size: .92rem; color: var(--no-noite2); }
+.so-leitor { position: absolute !important; width: 1px; height: 1px; margin: 0 !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sem-js { background: var(--sup); border: 1px solid var(--linha); border-radius: 12px; padding: 16px; }
 
 /* Preço */
@@ -211,16 +234,18 @@ details p { padding: 0 20px 4px; color: var(--t2); }
   body { font-size: 16px; }
   .barra .btn-pri { display: none; } /* cabe numa linha; o Instalar está logo abaixo */
   .acoes .btn { width: 100%; }
-  .campos { grid-template-columns: 1fr; }
-  .contador { grid-row: 1; }
-  .contador input { width: 52px; }
-  .linha-acao .ganho { grid-column: 1 / -1; margin-top: 0; }
+  .quiz-opcoes { gap: 8px; }
+  .quiz-op { padding: 10px 14px; }
+  .quiz-fatos { grid-template-columns: 1fr; }
+  .quiz-fatos li { display: flex; align-items: baseline; gap: 8px; }
+  .quiz-barras div { grid-template-columns: 104px 1fr 58px; gap: 8px; }
+  .quiz-acoes .btn { width: 100%; }
   .rodape nav { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
 }
 
 /* Algarismos de largura fixa nos números que mudam (depois dos atalhos `font:`, que zeram a propriedade). */
-.res-grande, .res-linha output, .valor, .antes-depois, .contador input { font-variant-numeric: tabular-nums; }
+.quiz-total, .quiz-parcial, .quiz-fatos strong, .quiz-barras dd, .valor, .antes-depois { font-variant-numeric: tabular-nums; }

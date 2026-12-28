@@ -153,35 +153,15 @@
       </div>
     </section>
 
-    <!-- 4. Calculadora -->
+    <!-- 4. Quiz de economia (montado pelo site.js) -->
     <section class="secao" id="calculadora" aria-labelledby="t-calc">
-      <div class="caixa">
-        <h2 id="t-calc">Quanto tempo <em>você</em> ganha?</h2>
-        <p class="sub">Os números abaixo são um dia típico de atendimento. Ajuste para o seu.</p>
-        <form class="calc" id="calc" onsubmit="return false">
-          <div class="calc-acoes" id="calcAcoes">
-            <p class="sem-js">Com o dia típico (40 saudações, 20 inativações, 15 ocorrências, 80 mensagens rápidas e
-              outras ações), a economia é de <strong>1h22 por dia</strong>, ou <strong>30,2 h por mês</strong>.
-              Ative o JavaScript para ajustar.</p>
-          </div>
-          <aside class="calc-res" aria-labelledby="t-res">
-            <h3 id="t-res">Sua economia</h3>
-            <p class="res-grande"><output id="resDia" aria-live="polite">1h22</output><span> por dia</span></p>
-            <p class="res-linha"><output id="resMes">30,2 h</output> por mês <span class="nota">(22 dias)</span></p>
-            <p class="res-linha" id="linhaReais" hidden><output id="resReais"></output> por mês</p>
-            <div class="campos">
-              <label>Atendentes
-                <input type="number" id="atendentes" min="1" max="500" value="1" inputmode="numeric">
-              </label>
-              <label>Custo da hora (R$)
-                <input type="number" id="valorHora" min="0" step="0.01" placeholder="opcional" inputmode="decimal">
-              </label>
-            </div>
-            <button type="button" class="btn btn-sec btn-peq" id="calcPadrao">Voltar ao padrão</button>
-            <p class="nota">Estimativa com a mesma tabela de tempos do placar do SGPilot. O seu número real aparece
-              no placar depois de alguns dias de uso.</p>
-          </aside>
-        </form>
+      <div class="caixa quiz-caixa">
+        <h2 id="t-calc" class="centro">Quanto tempo <em>sua equipe</em> ganha?</h2>
+        <p class="sub centro">Responda 4 perguntas rápidas e veja a economia média da empresa.</p>
+        <div id="quiz">
+          <p class="sem-js">Em um dia típico (40 clientes, 15 ocorrências e 8 ordens de serviço), cada atendente
+            economiza cerca de <strong>1h22 por dia</strong>, ou <strong>30 horas por mês</strong>.</p>
+        </div>
       </div>
     </section>
 
